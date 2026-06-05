@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DrRuby.ai — Brand Narrative & GTM</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red: #C8102E;
+      --red-light: #E8324E;
+      --red-pale: #FDF0F2;
+      --gray-dark: #1A1A1A;
+      --gray-mid: #4A4A4A;
+      --gray-light: #9A9A9A;
+      --gray-bg: #F5F5F5;
+      --gray-line: #E0E0E0;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--white);
+      color: var(--gray-dark);
+      line-height: 1.7;
+    }
+
+    header {
+      background: var(--gray-dark);
+      padding: 60px 80px 50px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 4px;
+      background: var(--red);
+    }
+    .header-tag {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-size: 52px;
+      font-weight: 300;
+      color: var(--white);
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+    header h1 span { color: var(--red); font-weight: 600; }
+    .header-sub {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 15px;
+      color: var(--gray-light);
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    section {
+      padding: 72px 80px;
+      border-bottom: 1px solid var(--gray-line);
+    }
+    section:nth-child(even) { background: var(--gray-bg); }
+
+    .section-label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+      margin-bottom: 40px;
+      color: var(--gray-dark);
+    }
+
+    .position-box {
+      border-left: 4px solid var(--red);
+      padding: 28px 36px;
+      background: var(--white);
+    }
+    .position-box p {
+      font-size: 22px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--gray-dark);
+    }
+    .position-box p strong { color: var(--red); font-weight: 600; }
+
+    .system {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      margin: 0 auto;
+      max-width: 560px;
+    }
+    .sys-node {
+      background: var(--white);
+      border: 1.5px solid var(--gray-line);
+      padding: 18px 36px;
+      width: 100%;
+      text-align: center;
+    }
+    .sys-node.red-node {
+      background: var(--red);
+      border-color: var(--red);
+    }
+    .sys-node .node-label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      margin-bottom: 4px;
+    }
+    .sys-node.red-node .node-label { color: rgba(255,255,255,0.7); }
+    .sys-node .node-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--gray-dark);
+    }
+    .sys-node.red-node .node-title { color: var(--white); font-size: 18px; }
+    .sys-arrow {
+      width: 1.5px;
+      height: 28px;
+      background: var(--red);
+      margin: 0 auto;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .pillar {
+      background: var(--white);
+      padding: 36px 28px;
+      border-top: 3px solid var(--gray-line);
+      transition: border-color 0.2s;
+    }
+    .pillar:hover { border-top-color: var(--red); }
+    .pillar-num {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+    .pillar h3 {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 12px;
+      color: var(--gray-dark);
+    }
+    .pillar p {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 13.5px;
+      color: var(--gray-mid);
+      line-height: 1.6;
+    }
+    .pillar .name-tag {
+      display: inline-block;
+      margin-top: 16px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--red);
+      border: 1px solid var(--red);
+      padding: 3px 10px;
+    }
+
+    .flywheel {
+      display: flex;
+      align-items: stretch;
+      gap: 2px;
+    }
+    .fw-step {
+      flex: 1;
+      background: var(--white);
+      padding: 28px 20px;
+      text-align: center;
+      position: relative;
+    }
+    .fw-step::after {
+      content: '→';
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--red);
+      font-size: 18px;
+      z-index: 2;
+    }
+    .fw-step:last-child::after { display: none; }
+    .fw-step .step-num {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--gray-light);
+      margin-bottom: 10px;
+    }
+    .fw-step h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-dark);
+      margin-bottom: 8px;
+      font-family: 'Helvetica Neue', sans-serif;
+    }
+    .fw-step p {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 12px;
+      color: var(--gray-mid);
+      line-height: 1.5;
+    }
+    .fw-step.highlight { background: var(--red-pale); border-top: 2px solid var(--red); }
+
+    .phases { display: flex; flex-direction: column; gap: 2px; }
+    .phase {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      background: var(--white);
+      overflow: hidden;
+    }
+    .phase-label {
+      background: var(--gray-dark);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .phase-label .phase-num {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+    .phase-label h3 {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.3;
+    }
+    .phase-label .phase-time {
+      margin-top: 10px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 11px;
+      color: var(--gray-light);
+    }
+    .phase-content {
+      padding: 32px 36px;
+      border-left: 2px solid var(--gray-line);
+    }
+    .phase-content .goal {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 13px;
+      color: var(--red);
+      margin-bottom: 16px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .phase-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .phase-item {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 12.5px;
+      color: var(--gray-mid);
+      background: var(--gray-bg);
+      padding: 6px 14px;
+      border-left: 2px solid var(--gray-line);
+    }
+    .phase-item.key { border-left-color: var(--red); color: var(--gray-dark); }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .price-card {
+      background: var(--white);
+      padding: 40px 28px;
+      border-top: 3px solid var(--gray-line);
+    }
+    .price-card.featured {
+      background: var(--gray-dark);
+      border-top-color: var(--red);
+    }
+    .price-card .tier {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      margin-bottom: 16px;
+    }
+    .price-card.featured .tier { color: var(--red); }
+    .price-card .price {
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--gray-dark);
+      margin-bottom: 4px;
+    }
+    .price-card.featured .price { color: var(--white); }
+    .price-card .price-note {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 12px;
+      color: var(--gray-light);
+      margin-bottom: 24px;
+    }
+    .price-card ul { list-style: none; }
+    .price-card ul li {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 13px;
+      color: var(--gray-mid);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--gray-line);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .price-card.featured ul li { color: #ccc; border-bottom-color: #333; }
+    .price-card ul li::before { content: '—'; color: var(--red); font-size: 12px; }
+
+    .do-dont {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .do-box, .dont-box {
+      padding: 36px;
+      background: var(--white);
+    }
+    .do-box { border-top: 3px solid #2E7D32; }
+    .dont-box { border-top: 3px solid var(--red); }
+    .box-label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+    .do-box .box-label { color: #2E7D32; }
+    .dont-box .box-label { color: var(--red); }
+    .do-box ul, .dont-box ul { list-style: none; }
+    .do-box ul li, .dont-box ul li {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-line);
+      color: var(--gray-mid);
+    }
+    .do-box ul li::before { content: '✓  '; color: #2E7D32; font-weight: 700; }
+    .dont-box ul li::before { content: '✗  '; color: var(--red); font-weight: 700; }
+
+    footer {
+      background: var(--gray-dark);
+      padding: 40px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer .logo {
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+    footer .logo span { color: var(--red); font-weight: 600; }
+    footer .footer-note {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 11px;
+      color: var(--gray-light);
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 900px) {
+      header, section, footer { padding: 48px 32px; }
+      header h1 { font-size: 36px; }
+      .pillars, .pricing, .do-dont { grid-template-columns: 1fr; }
+      .flywheel { flex-direction: column; }
+      .fw-step::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -14px; transform: translateX(-50%); }
+      .phase { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-tag">Brand Narrative & GTM Framework</div>
+  <h1>Dr<span>Ruby</span>.ai</h1>
+  <p class="header-sub">The world's first women's healthspan intelligence platform — skin is the sensor, data is the asset, longevity is the outcome.</p>
+</header>
+
+<!-- POSITIONING -->
+<section>
+  <div class="section-label">Core Positioning</div>
+  <h2>One-Line Position</h2>
+  <div class="position-box">
+    <p>DrRuby is the <strong>world's first</strong> women's healthspan platform built with the world's leading scientists — entering through skin to connect every change in your body to the science of aging and longevity.</p>
+  </div>
+</section>
+
+<!-- SYSTEM -->
+<section>
+  <div class="section-label">The System</div>
+  <h2>Not three businesses. One system.</h2>
+  <div class="system">
+    <div class="sys-node">
+      <div class="node-label">Input</div>
+      <div class="node-title">Dermatoscope Skin Scanning</div>
+    </div>
+    <div class="sys-arrow"></div>
+    <div class="sys-node">
+      <div class="node-label">Core Engine</div>
+      <div class="node-title">Longitudinal Data · n=1 Coaching</div>
+    </div>
+    <div class="sys-arrow"></div>
+    <div class="sys-node">
+      <div class="node-label">Scientific Framework</div>
+      <div class="node-title">Brenner · Women's Health MD · Derm MD — Equity Holders</div>
+    </div>
+    <div class="sys-arrow"></div>
+    <div class="sys-node red-node">
+      <div class="node-label">Output</div>
+      <div class="node-title">Women's Healthspan Intelligence Model</div>
+    </div>
+    <div class="sys-arrow"></div>
+    <div class="sys-node">
+      <div class="node-label">Moat</div>
+      <div class="node-title">The world's largest standardized women's skin–healthspan longitudinal dataset</div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section>
+  <div class="section-label">Differentiation</div>
+  <h2>Three Pillars</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <h3>Scientific Credibility</h3>
+      <p>Three equity holders, not advisors. They believe in the upside — not just collecting fees. This combination cannot be replicated anywhere in the world.</p>
+      <span class="name-tag">Brenner · Women's Health MD · Derm MD</span>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <h3>Clear Contrarian Position</h3>
+      <p>Not a DTC testing kit. Not biohacker culture. Not a diagnostic tool. We are the anti-Goop — scientifically rigorous women's health coaching.</p>
+      <span class="name-tag">Anti-DTC · Anti-Biohacker</span>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <h3>Data Moat</h3>
+      <p>Models can be open-sourced. What cannot be copied is who defines what's worth measuring. Our cross-domain longitudinal dataset — skin, hormones, supplements, women's health — is globally unique.</p>
+      <span class="name-tag">Labeling Ontology</span>
+    </div>
+  </div>
+</section>
+
+<!-- FLYWHEEL -->
+<section>
+  <div class="section-label">Growth Engine</div>
+  <h2>The Flywheel</h2>
+  <div class="flywheel">
+    <div class="fw-step highlight">
+      <div class="step-num">START</div>
+      <h4>Influencer Network</h4>
+      <p>1M+ followers each<br>App downloads</p>
+    </div>
+    <div class="fw-step">
+      <div class="step-num">02</div>
+      <h4>Free Users</h4>
+      <p>See data value<br>Buy hardware</p>
+    </div>
+    <div class="fw-step highlight">
+      <div class="step-num">03</div>
+      <h4>Tracker Users</h4>
+      <p>$88 device<br>+ subscription</p>
+    </div>
+    <div class="fw-step">
+      <div class="step-num">04</div>
+      <h4>Clinic Connection</h4>
+      <p>Clinical users<br>Highest LTV</p>
+    </div>
+    <div class="fw-step highlight">
+      <div class="step-num">05</div>
+      <h4>Data Compounds</h4>
+      <p>Better model<br>More clinic referrals</p>
+    </div>
+  </div>
+</section>
+
+<!-- GTM PHASES -->
+<section>
+  <div class="section-label">Go-To-Market</div>
+  <h2>Three GTM Phases</h2>
+  <div class="phases">
+    <div class="phase">
+      <div class="phase-label">
+        <div class="phase-num">PHASE 01</div>
+        <h3>Consumer<br>Entry</h3>
+        <div class="phase-time">0 — 18 months</div>
+      </div>
+      <div class="phase-content">
+        <div class="goal">Goal: Build longitudinal data + prove the full user path</div>
+        <div class="phase-items">
+          <span class="phase-item key">Influencer network conversion (1M+ each, zero-cost first)</span>
+          <span class="phase-item key">Free → hardware purchase → subscription</span>
+          <span class="phase-item">Paid influencers (invest after retention data is proven)</span>
+          <span class="phase-item">Target: women 35–55, longevity-focused</span>
+          <span class="phase-item">Key metrics: retention · hardware conversion rate</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-label" style="background: var(--red);">
+        <div class="phase-num">PHASE 02</div>
+        <h3>Clinic<br>Revenue Engine</h3>
+        <div class="phase-time">12 — 24 months</div>
+      </div>
+      <div class="phase-content">
+        <div class="goal">Goal: B2B2C primary revenue · 80% of growth in first 18 months</div>
+        <div class="phase-items">
+          <span class="phase-item key">3–5 curated clinics, depth before breadth</span>
+          <span class="phase-item key">Clinic Portal: longitudinal data curves, not just reports</span>
+          <span class="phase-item">Clinic SaaS: $199–499/month per seat</span>
+          <span class="phase-item">Doctor referral = clinical recommendation, not advertising</span>
+          <span class="phase-item">Key metrics: clinic referral rate · Clinical user count</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-label">
+        <div class="phase-num">PHASE 03</div>
+        <h3>Healthspan<br>Expansion</h3>
+        <div class="phase-time">18 months+</div>
+      </div>
+      <div class="phase-content">
+        <div class="goal">Goal: Expand LTV + strengthen the data loop</div>
+        <div class="phase-items">
+          <span class="phase-item key">Supplement coaching within Brenner's framework</span>
+          <span class="phase-item key">Affiliate: 3–5 science-backed brands only</span>
+          <span class="phase-item">n=1 longitudinal data → personalized interventions</span>
+          <span class="phase-item">IRB studies · academic publication · validation roadmap</span>
+          <span class="phase-item">Key metrics: LTV · supplement affiliate revenue</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section>
+  <div class="section-label">Pricing Model</div>
+  <h2>Three-Tier Pricing</h2>
+  <div class="pricing">
+    <div class="price-card">
+      <div class="tier">Observer</div>
+      <div class="price">Free<br><span style="font-size:20px">/ $9<span style="font-size:14px">/mo</span></span></div>
+      <div class="price-note">Low friction entry point</div>
+      <ul>
+        <li>Basic skin coaching</li>
+        <li>Manual data logging</li>
+        <li>No dermatoscope scanning</li>
+        <li>Email list conversion pool</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <div class="tier">★ Tracker — Core User</div>
+      <div class="price">$88 <span style="font-size:16px">device</span><br>+ $29<span style="font-size:16px">/mo</span></div>
+      <div class="price-note" style="color:#999">or $249/year (device included with annual plan)</div>
+      <ul>
+        <li>Full dermatoscope functionality</li>
+        <li>Longitudinal data tracking</li>
+        <li>n=1 AI coaching</li>
+        <li>Healthspan insights</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="tier">Clinical</div>
+      <div class="price">$39<span style="font-size:16px">/mo</span></div>
+      <div class="price-note">or $329/year</div>
+      <ul>
+        <li>Everything in Tracker</li>
+        <li>Clinic data sharing</li>
+        <li>Doctor-visible longitudinal curves</li>
+        <li>Highest LTV user tier</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DO / DONT -->
+<section>
+  <div class="section-label">Narrative Rules</div>
+  <h2>Language Guidelines</h2>
+  <div class="do-dont">
+    <div class="do-box">
+      <div class="box-label">ALWAYS SAY</div>
+      <ul>
+        <li>Skin is the sensor, data is the asset, longevity is the outcome</li>
+        <li>We have the unique ability to define, collect, and validate these connections</li>
+        <li>Three equity holders who believe in the upside</li>
+        <li>Women's Healthspan Intelligence Platform</li>
+        <li>Science-backed, not wellness-forward</li>
+      </ul>
+    </div>
+    <div class="dont-box">
+      <div class="box-label">NEVER SAY</div>
+      <ul>
+        <li>We are an AI skin company</li>
+        <li>We have three business lines</li>
+        <li>We already know what skin can predict</li>
+        <li>DTC supplement platform</li>
+        <li>We have well-known advisors</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS SCORECARD -->
+<section>
+  <div class="section-label">Success Analysis</div>
+  <h2>Probability of success</h2>
+
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 40px;">
+    <div style="background: var(--white); padding: 32px 28px; border-top: 3px solid var(--gray-line); text-align: center;">
+      <div style="font-family: 'Helvetica Neue', sans-serif; font-size: 11px; letter-spacing: 2px; color: var(--gray-light); margin-bottom: 10px;">Initial score</div>
+      <div style="font-size: 40px; font-weight: 300; color: var(--gray-mid);">20%</div>
+      <div style="font-family: 'Helvetica Neue', sans-serif; font-size: 12px; color: var(--gray-light); margin-top: 8px;">Concept stage</div>
+    </div>
+    <div style="background: var(--gray-dark); padding: 32px 28px; border-top: 3px solid var(--red); text-align: center;">
+      <div style="font-family: 'Helvetica Neue', sans-serif; font-size: 11px; letter-spacing: 2px; color: var(--red); margin-bottom: 10px;">Current score</div>
+      <div style="font-size: 40px; font-weight: 300; color: var(--white);">65%</div>
+      <div style="font-family: 'Helvetica Neue', sans-serif; font-size: 12px; color: var(--gray-light); margin-top: 8px;">Above average for this stage</div>
+    </div>
+    <div style="background: var(--white); padding: 32px 28px; border-top: 3px solid var(--gray-line); text-align: center;">
+      <div style="font-family: 'Helvetica Neue', sans-serif; font-size: 11px; letter-spacing: 2px; color: var(--gray-light); margin-bottom: 10px;">Improvement</div>
+      <div style="font-size: 40px; font-weight: 300; color: var(--red);">+45pp</div>
+      <div style="font-family: 'Helvetica Neue', sans-serif; font-size: 12px; color: var(--gray-light); margin-top: 8px;">Each risk resolved raised the score</div>
+    </div>
+  </div>
+
+  <div style="font-family: 'Helvetica Neue', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-light); margin-bottom: 20px;">Score progression</div>
+  <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 2px; margin-bottom: 40px;">
+    <div style="background: var(--white); border: 1.5px solid var(--gray-line); padding: 16px 20px; text-align: center; flex: 1; min-width: 90px;">
+      <div style="font-family: 'Helvetica Neue', sans-serif; font-size: 10px; color: var(--gray-light); margin-bottom: 6px;">Start</div>
+      <div style="font-size: 22px; font-weight: 300; color: var(--gray-mid);">20%</div>
+    </div>
+    <div style="color: var(--red); font-size: 18px; padding: 0 4px;">→</div>
+    <div style="background: var(--white); border: 1.5px solid var(--gray-line); padding: 16px 20px; text-align: center; flex: 1; min-width: 90px;">
+      <div style="font-family: 'Helvetica Neue', sans-serif; font-size: 10px; color: var(--gray-light); margin-bottom: 6px;">OEM hardware</div>
+      <div style="font-size: 22px; font-weight: 300; color: var(--gray-dark);">35%</div>
+    </div>
+    <div style="color: var(--red); font-size: 18px; padding: 0 4px;">→</div>
+    <div style="background: var(--white); border: 1.5px solid var(--gray-line); padding: 16px 20px; text-align: center; flex: 1; min-width: 90px;">
+      <div style="font-family: 'Helvetica Neue', sans-serif; font-size: 10px; color: var(--gray-light); margin-bottom: 6px;">Multi-channel</div>
+      <div style="font-size: 22px; font-weight: 300; color: var(--gray-dark);">45%</div>
+    </div>
+    <div style="color: var(--red); font-size: 18px; padding: 0 4px;">→</div>
+    <div style="background: var(--white); border: 1.5px solid var(--gray-line); padding: 16px 20px; text-align: center; flex: 1; min-width: 90px;">
+      <div style="font-family: 'Helvetica Neue', sans-serif; font-size: 10px; color: var(--gray-light); margin-bottom: 6px;">FlowMD live</div>
+      <div style="font-size: 22px; font-weight: 300; color: var(--gray-dark);">55%</div>
+    </div>
+    <div style="color: var(--red); font-size: 18px; padding: 0 4px;">→</div>
+    <div style="background: var(--white); border: 1.5px solid var(--gray-line); padding: 16px 20px; text-align: center; flex: 1; min-width: 90px;">
+      <div style="font-family: 'Helvetica Neue', sans-serif; font-size: 10px; color: var(--gray-light); margin-bottom: 6px;">Brenner network</div>
+      <div style="font-size: 22px; font-weight: 300; color: var(--gray-dark);">60%</div>
+    </div>
+    <div style="color: var(--red); font-size: 18px; padding: 0 4px;">→</div>
+    <div style="background: var(--gray-dark); border: 1.5px solid var(--red); padding: 16px 20px; text-align: center; flex: 1; min-width: 90px;">
+      <div style="font-family: 'Helvetica Neue', sans-serif; font-size: 10px; color: var(--red); margin-bottom: 6px;">Lean ops</div>
+      <div style="font-size: 22px; font-weight: 300; color: var(--white);">65%</div>
+    </div>
+  </div>
+
+  <div style="font-family: 'Helvetica Neue', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-light); margin-bottom: 16px;">Risk register</div>
+  <div style="display: flex; flex-direction: column; gap: 2px; margin-bottom: 32px;">
+    <div style="display: grid; grid-template-columns: 180px 1fr 140px; align-items: center; gap: 16px; background: var(--white); padding: 16px 20px;">
+      <span style="font-family: 'Helvetica Neue', sans-serif; font-size: 13px; color: var(--gray-dark);">Hardware risk</span>
+      <div style="background: var(--gray-bg); border-radius: 2px; height: 6px;"><div style="width: 15%; height: 100%; background: var(--red); border-radius: 2px;"></div></div>
+      <span style="font-family: 'Helvetica Neue', sans-serif; font-size: 12px; color: var(--gray-mid); text-align: right;">Low — OEM dropship</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 180px 1fr 140px; align-items: center; gap: 16px; background: var(--gray-bg); padding: 16px 20px;">
+      <span style="font-family: 'Helvetica Neue', sans-serif; font-size: 13px; color: var(--gray-dark);">Acquisition</span>
+      <div style="background: var(--white); border-radius: 2px; height: 6px;"><div style="width: 15%; height: 100%; background: var(--red); border-radius: 2px;"></div></div>
+      <span style="font-family: 'Helvetica Neue', sans-serif; font-size: 12px; color: var(--gray-mid); text-align: right;">Low — 4 independent channels</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 180px 1fr 140px; align-items: center; gap: 16px; background: var(--white); padding: 16px 20px;">
+      <span style="font-family: 'Helvetica Neue', sans-serif; font-size: 13px; color: var(--gray-dark);">Clinic adoption</span>
+      <div style="background: var(--gray-bg); border-radius: 2px; height: 6px;"><div style="width: 15%; height: 100%; background: var(--red); border-radius: 2px;"></div></div>
+      <span style="font-family: 'Helvetica Neue', sans-serif; font-size: 12px; color: var(--gray-mid); text-align: right;">Low — FlowMD validated</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 180px 1fr 140px; align-items: center; gap: 16px; background: var(--gray-bg); padding: 16px 20px;">
+      <span style="font-family: 'Helvetica Neue', sans-serif; font-size: 13px; color: var(--gray-dark);">Funding access</span>
+      <div style="background: var(--white); border-radius: 2px; height: 6px;"><div style="width: 20%; height: 100%; background: var(--red); border-radius: 2px;"></div></div>
+      <span style="font-family: 'Helvetica Neue', sans-serif; font-size: 12px; color: var(--gray-mid); text-align: right;">Low — Brenner intro network</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 180px 1fr 140px; align-items: center; gap: 16px; background: var(--white); padding: 16px 20px;">
+      <span style="font-family: 'Helvetica Neue', sans-serif; font-size: 13px; color: var(--gray-dark);">Scientific validation</span>
+      <div style="background: var(--gray-bg); border-radius: 2px; height: 6px;"><div style="width: 50%; height: 100%; background: #E09112; border-radius: 2px;"></div></div>
+      <span style="font-family: 'Helvetica Neue', sans-serif; font-size: 12px; color: var(--gray-mid); text-align: right;">Medium — takes time</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 180px 1fr 140px; align-items: center; gap: 16px; background: var(--gray-bg); padding: 16px 20px;">
+      <span style="font-family: 'Helvetica Neue', sans-serif; font-size: 13px; color: var(--gray-dark);">CTO gap</span>
+      <div style="background: var(--white); border-radius: 2px; height: 6px;"><div style="width: 55%; height: 100%; background: #E09112; border-radius: 2px;"></div></div>
+      <span style="font-family: 'Helvetica Neue', sans-serif; font-size: 12px; color: var(--gray-mid); text-align: right;">Medium — recruiting</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 180px 1fr 140px; align-items: center; gap: 16px; background: var(--white); padding: 16px 20px;">
+      <span style="font-family: 'Helvetica Neue', sans-serif; font-size: 13px; color: var(--gray-dark);">Execution focus</span>
+      <div style="background: var(--gray-bg); border-radius: 2px; height: 6px;"><div style="width: 50%; height: 100%; background: #E09112; border-radius: 2px;"></div></div>
+      <span style="font-family: 'Helvetica Neue', sans-serif; font-size: 12px; color: var(--gray-mid); text-align: right;">Medium — the only variable</span>
+    </div>
+  </div>
+
+  <div style="border-left: 4px solid var(--red); padding: 20px 28px; background: var(--white);">
+    <div style="font-family: 'Helvetica Neue', sans-serif; font-size: 11px; letter-spacing: 2px; color: var(--red); margin-bottom: 8px;">Biggest remaining risk</div>
+    <p style="font-size: 17px; font-weight: 300; color: var(--gray-dark); line-height: 1.6;">Can you force yourself to do one thing all the way through in the first 18 months? That is the only variable not yet resolved by data.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Dr<span>Ruby</span>.ai</div>
+  <div class="footer-note">CONFIDENTIAL · FOR JENNY LIU & JENNIFER GUNTER · 2026</div>
+</footer>
+
+</body>
+</html>
